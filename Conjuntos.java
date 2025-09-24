@@ -50,7 +50,11 @@ public class Conjuntos {
                 }
                 break;
             case 3:
-                imprimirConjuntos(conjuntoA, conjuntoB, tamConjuntoA, tamConjuntoB);
+                System.out.print("Conjunto A: ");
+                imprimirConjuntos(conjuntoA, tamConjuntoA);
+
+                System.out.print("Conjunto B: ");
+                imprimirConjuntos(conjuntoB, tamConjuntoB);
                 break;
             case 4:
                 uniaoConjuntos(conjuntoA, conjuntoB, tamConjuntoA, tamConjuntoB);
@@ -90,30 +94,20 @@ public class Conjuntos {
             if(buscaSequencial(v, tam, valor) != -1) {
             System.out.println("O número " + valor + " ja está no conjunto");
             System.out.println("Por favor, digite outro");
-        } else {
-            v[tam] = valor;
-        }
+            } else {
+                v[tam] = valor;
+            }
         } else {
             System.out.println("O conjunto que você selecionou está cheio");
         }  
         
     }
 
-    public static void imprimirConjuntos(int[] cA, int[] cB, int tamA, int tamB) {
-        System.out.print("Conjunto A: {");
-        for(int i = 0; i < tamA; i++) {
-            System.out.print(cA[i]);
-            if (i < tamA - 1) {
-                System.out.print(", ");
-            }
-        }
-        System.out.print("}\n");
-
-
-        System.out.print("Conjunto B: {");
-        for(int i = 0; i < tamB; i++) {
-            System.out.print(cB[i]);
-            if (i < tamB - 1) {
+    public static void imprimirConjuntos(int[] v, int tam) {
+        System.out.print("{");
+        for(int i = 0; i < tam; i++) {
+            System.out.print(v[i]);
+            if (i < tam - 1) {
                 System.out.print(", ");
             }
         }
